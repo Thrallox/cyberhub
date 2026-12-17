@@ -633,6 +633,7 @@ body {
 .card-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  align-items: start; /* cada tarjeta mantiene su altura: abrir una no estira las de su fila */
   gap: var(--space-2);
 }
 
@@ -934,6 +935,12 @@ body {
   background-color: var(--color-danger-bg);
   color: var(--color-danger);
   border-left: 0.25rem solid var(--color-danger);
+}
+
+.status--ok {
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-left: 0.25rem solid var(--color-success);
 }
 
 .alert--success {

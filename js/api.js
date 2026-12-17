@@ -33,11 +33,19 @@ function crearElemento(etiqueta, clase, texto) {
 }
 
 // ---- Estados de la interfaz ----------------------------------------------
+const formatoHora = new Intl.DateTimeFormat("es-ES", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+let horaDatos = null; // hora de la última carga correcta
+
 function mostrarCargando() {
   zonaEstado.className = "status status--loading";
-  zonaEstado.replaceChildren(crearElemento("span", "spinner"), crearElemento("span", "", "Cargando vulnerabilidades desde CISA…"));
+  const texto = catalogo ? "Actualizando datos desde CISA…" : "Cargando vulnerabilidades desde CISA…";
+  zonaEstado.replaceChildren(crearElemento("span", "spinner"), crearElemento("span", "", texto));
+  botonActualizar.textContent = "actualizando…";
+
+  // Al actualizar se mantienen las tarjetas actuales (sin parpadeo);
+  // las tarjetas "esqueleto" solo se muestran en la primera carga
+  if (catalogo) return;
   metaKev.textContent = "";
-  // Tarjetas "esqueleto" mientras llega la respuesta
   const esqueletos = Array.from({ length: 3 }, () => {
     const tarjeta = crearElemento("div", "card card--skeleton");
     tarjeta.dataset.ruta = "~/kev/cargando…";
@@ -49,18 +57,26 @@ function mostrarCargando() {
 
 function mostrarError(mensaje) {
   zonaEstado.className = "status status--error";
-  const texto = crearElemento("p", "", `No se han podido cargar las vulnerabilidades. ${mensaje}`);
+  // Si ya había datos, se conservan y se indica de cuándo son
+  const aviso = catalogo
+    ? `No se han podido actualizar los datos. ${mensaje} Se muestran los de las ${horaDatos}.`
+    : `No se han podido cargar las vulnerabilidades. ${mensaje}`;
+  const texto = crearElemento("p", "", aviso);
   const reintentar = crearElemento("button", "btn btn--ghost", "Reintentar");
   reintentar.type = "button";
   reintentar.addEventListener("click", () => cargarVulnerabilidades(true));
   zonaEstado.replaceChildren(texto, reintentar);
-  listaKev.replaceChildren();
-  estadisticaKev.textContent = "—";
+  if (!catalogo) {
+    listaKev.replaceChildren();
+    estadisticaKev.textContent = "—";
+  }
 }
 
-function limpiarEstado() {
-  zonaEstado.className = "status";
-  zonaEstado.replaceChildren();
+// Confirmación visible de que la petición ha ido bien
+function mostrarExito(esActualizacion) {
+  zonaEstado.className = "status status--ok";
+  const accion = esActualizacion ? "Datos actualizados" : "Datos cargados";
+  zonaEstado.replaceChildren(crearElemento("span", "", `✓ ${accion} a las ${horaDatos}: ${catalogo.count.toLocaleString("es-ES")} vulnerabilidades en el catálogo.`));
 }
 
 // ---- Pintar los resultados ------------------------------------------------
@@ -131,9 +147,11 @@ async function cargarVulnerabilidades(forzar = false) {
       throw new Error("La respuesta no tiene el formato esperado.");
     }
 
+    const esActualizacion = catalogo !== null;
     catalogo = datos;
-    limpiarEstado();
+    horaDatos = formatoHora.format(new Date());
     pintarVulnerabilidades();
+    mostrarExito(esActualizacion);
   } catch (error) {
     console.error("Error al consultar CISA KEV:", error);
     const mensaje = error.name === "AbortError"
@@ -145,6 +163,7 @@ async function cargarVulnerabilidades(forzar = false) {
   } finally {
     clearTimeout(temporizador);
     botonActualizar.disabled = false;
+    botonActualizar.textContent = "Actualizar datos";
   }
 }
 

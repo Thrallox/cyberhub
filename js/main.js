@@ -73,12 +73,7 @@ botonMenu.addEventListener("click", () => {
   abrirCerrarMenu(!menu.classList.contains("is-open"));
 });
 
-// Al elegir una sección en móvil, el menú se vuelve a colapsar
-enlacesMenu.forEach((enlace) => {
-  enlace.addEventListener("click", () => abrirCerrarMenu(false));
-});
-
-// Marca en el menú la sección que se está viendo (IntersectionObserver)
+// Marca en el menú la sección que se está viendo
 function marcarActivo(id) {
   enlacesMenu.forEach((enlace) => {
     const activo = enlace.getAttribute("href") === `#${id}`;
@@ -91,13 +86,44 @@ function marcarActivo(id) {
   });
 }
 
+// En escritorio "Buenas prácticas" y "Reportar" comparten fila, así que las dos
+// están a la vista a la vez. Por eso se recuerda la sección elegida con un clic
+// y, si no hay ninguna, se marca la primera visible en el orden de la página.
+const secciones = [...document.querySelectorAll("main .section")];
+const visibles = new Set();
+let seccionElegida = null;
+
+function actualizarActivo() {
+  if (seccionElegida && visibles.has(seccionElegida)) {
+    marcarActivo(seccionElegida);
+    return;
+  }
+  const primera = secciones.find((seccion) => visibles.has(seccion.id));
+  if (primera) marcarActivo(primera.id);
+}
+
+// Al elegir una sección: se marca al momento y, en móvil, el menú se colapsa
+enlacesMenu.forEach((enlace) => {
+  enlace.addEventListener("click", () => {
+    seccionElegida = enlace.getAttribute("href").slice(1);
+    marcarActivo(seccionElegida);
+    abrirCerrarMenu(false);
+  });
+});
+
+// IntersectionObserver avisa cuando una sección entra o sale de la franja central de la pantalla
 const observador = new IntersectionObserver((entradas) => {
   entradas.forEach((entrada) => {
-    if (entrada.isIntersecting) marcarActivo(entrada.target.id);
+    if (entrada.isIntersecting) {
+      visibles.add(entrada.target.id);
+    } else {
+      visibles.delete(entrada.target.id);
+    }
   });
+  actualizarActivo();
 }, { rootMargin: "-40% 0px -55% 0px" });
 
-document.querySelectorAll("main .section").forEach((seccion) => observador.observe(seccion));
+secciones.forEach((seccion) => observador.observe(seccion));
 
 // --------------------------------------------------------------------------
 // 3. GLOSARIO: TARJETAS, BUSCADOR Y FILTROS
