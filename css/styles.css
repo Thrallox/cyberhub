@@ -13,7 +13,7 @@
    7. Componentes (botones, chips, tarjetas, tabla, formulario, estados)
    8. Pie de página
    9. Utilidades
-   (Componentes y media queries: siguiente commit)
+   10. Media queries (tablet y escritorio) y movimiento reducido
    ========================================================================== */
 
 /* 1. VARIABLES ============================================================ */
@@ -456,6 +456,504 @@ body {
   border-radius: var(--radius);
 }
 
+/* 7. COMPONENTES ========================================================== */
+
+/* --- Botones --- */
+.btn,
+.icon-btn,
+.chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-height: var(--tap-size);
+  border: 0.125rem solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--transition), color var(--transition),
+    border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.btn {
+  padding: 0 var(--space-3);
+  border-radius: var(--radius-pill);
+}
+
+.btn--primary {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.btn--primary:hover {
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-primary);
+  transform: translateY(-0.125rem);
+  box-shadow: var(--shadow-2);
+}
+
+.btn--ghost {
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.btn--ghost:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+.btn--text {
+  min-height: var(--tap-size);
+  padding: 0 var(--space-1);
+  background: none;
+  color: var(--color-primary);
+  border-radius: var(--radius);
+}
+
+.btn--text:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+.btn:active,
+.icon-btn:active,
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* Acción no permitida: botón deshabilitado claramente distinto */
+.btn:disabled,
+.btn:disabled:hover {
+  background-color: var(--color-divider);
+  border-color: var(--color-divider);
+  color: var(--color-text-secondary);
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.icon-btn {
+  min-width: var(--tap-size);
+  padding: 0 var(--space-1);
+  background-color: var(--color-bg);
+  border-color: var(--color-divider);
+  border-radius: var(--radius);
+  color: var(--color-text);
+}
+
+.icon-btn:hover {
+  border-color: var(--color-primary);
+  background-color: var(--color-primary-light);
+}
+
+.icon-btn[aria-pressed="true"] {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Icono según el tema: en oscuro se ofrece el sol (pasar a claro) y al revés */
+.icon--moon { display: none; }
+[data-theme="light"] .icon--moon { display: block; }
+[data-theme="light"] .icon--sun { display: none; }
+
+/* --- Chips de filtro --- */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.chip {
+  padding: 0 var(--space-2);
+  border-color: var(--color-divider);
+  border-radius: var(--radius-pill);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.chip.is-selected {
+  background-color: var(--color-primary);
+  border-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* --- Badges --- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem var(--space-1);
+  border-radius: var(--radius-pill);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge--high   { background-color: var(--color-danger-bg);  color: var(--color-danger); }
+.badge--medium { background-color: var(--color-warning-bg); color: var(--color-warning); }
+.badge--cat    { background-color: var(--color-primary-light); color: var(--color-primary); }
+
+/* --- Tarjetas --- */
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-2);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-divider);
+  border-radius: var(--radius);
+  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-0.1875rem);
+  box-shadow: var(--shadow-2);
+  border-color: var(--color-primary);
+}
+
+.card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.card__text {
+  color: var(--color-text-secondary);
+}
+
+.card__toggle {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.card__toggle::after {
+  content: "▾";
+  transition: transform var(--transition);
+}
+
+.card__toggle[aria-expanded="true"]::after {
+  transform: rotate(180deg);
+}
+
+.card__body {
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-bg);
+  border-radius: var(--radius);
+}
+
+.card__body ul {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  list-style: disc;
+  padding-left: var(--space-2);
+}
+
+/* Tarjetas de vulnerabilidades (API) */
+.kev-card__id {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  color: var(--color-accent-dark);
+}
+
+.kev-card__product {
+  font-weight: 600;
+}
+
+.kev-card__dates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+}
+
+.kev-card a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  margin-top: auto;
+  font-weight: 600;
+}
+
+/* --- Tabla --- */
+.table-wrapper {
+  overflow-x: auto;
+  border: 0.0625rem solid var(--color-divider);
+  border-radius: var(--radius);
+}
+
+.data-table {
+  width: 100%;
+  min-width: 36rem;
+  border-collapse: collapse;
+}
+
+.data-table caption {
+  padding: var(--space-2);
+  font-family: var(--font-heading);
+  font-weight: 700;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: var(--space-1) var(--space-2);
+  text-align: left;
+  vertical-align: middle;
+  border-top: 0.0625rem solid var(--color-divider);
+}
+
+.data-table thead th {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.data-table tbody th {
+  font-weight: 600;
+}
+
+.data-table tbody tr {
+  transition: background-color var(--transition);
+}
+
+.data-table tbody tr:hover {
+  background-color: var(--color-bg);
+}
+
+/* --- Formulario --- */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.form__help {
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+}
+
+.form__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-surface);
+  border: 0.125rem solid var(--color-divider);
+  border-radius: var(--radius);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  border-color: var(--color-primary);
+}
+
+/* Estado de enfoque */
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: var(--focus-ring);
+}
+
+/* Validación en tiempo real: la clase .is-touched la pone JS cuando el
+   usuario ya ha interactuado con el campo, para no marcar errores al cargar */
+.field .is-touched:invalid {
+  border-color: var(--color-danger);
+  background-color: var(--color-danger-bg);
+}
+
+.field .is-touched:valid {
+  border-color: var(--color-success);
+}
+
+.field__error {
+  min-height: 1.25rem;
+  font-size: var(--fs-small);
+  color: var(--color-danger);
+}
+
+.field__hint {
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+}
+
+.field--inline {
+  flex-direction: row;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.field--inline select {
+  width: auto;
+}
+
+.field--check {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.field--check input {
+  width: 1.5rem;
+  min-height: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--color-primary);
+  cursor: pointer;
+}
+
+.field--check label {
+  flex: 1;
+  padding-block: 0.75rem; /* con el interlineado da los 48px táctiles */
+  cursor: pointer;
+}
+
+.field--check .field__error {
+  flex-basis: 100%;
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+/* --- Estados: carga, error, éxito --- */
+.status:empty {
+  display: none;
+}
+
+.status,
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2);
+  margin-bottom: var(--space-2);
+  border-radius: var(--radius);
+}
+
+.status--loading {
+  background-color: var(--color-bg);
+  color: var(--color-text-secondary);
+}
+
+.status--error {
+  background-color: var(--color-danger-bg);
+  color: var(--color-danger);
+  border-left: 0.25rem solid var(--color-danger);
+}
+
+.alert--success {
+  margin-top: var(--space-2);
+  background-color: var(--color-success-bg);
+  color: var(--color-success);
+  border-left: 0.25rem solid var(--color-success);
+}
+
+.spinner {
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 0.1875rem solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: girar 0.8s linear infinite;
+}
+
+@keyframes girar {
+  to { transform: rotate(360deg); }
+}
+
+/* Esqueletos de carga */
+.card--skeleton {
+  min-height: 11rem;
+  background: linear-gradient(90deg, var(--color-bg) 25%, var(--color-primary-light) 50%, var(--color-bg) 75%);
+  background-size: 200% 100%;
+  animation: brillo 1.2s ease-in-out infinite;
+}
+
+@keyframes brillo {
+  from { background-position: 200% 0; }
+  to   { background-position: -200% 0; }
+}
+
+/* --- Reportes enviados --- */
+.reports {
+  margin-top: var(--space-3);
+}
+
+.reports h3 {
+  margin-bottom: var(--space-1);
+}
+
+.reports__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.reports__item {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border: 0.0625rem solid var(--color-divider);
+  border-radius: var(--radius);
+}
+
+.reports__item strong {
+  font-family: var(--font-mono);
+  color: var(--color-accent-dark);
+}
+
 /* 8. PIE DE PÁGINA ======================================================== */
 .site-footer {
   display: flex;
@@ -497,4 +995,119 @@ body {
 
 [hidden] {
   display: none !important;
+}
+
+/* 10. MEDIA QUERIES ======================================================= */
+
+/* Tablet: a partir de 40rem (640px) */
+@media (min-width: 40rem) {
+  :root {
+    --fs-h1: 2.25rem; /* 36px */
+  }
+
+  .site-main {
+    padding-inline: var(--space-3);
+  }
+
+  .section {
+    padding: var(--space-4);
+  }
+
+  .card-grid,
+  .form__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field--full {
+    grid-column: 1 / -1;
+  }
+
+  .toolbar {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+  }
+
+  .field--search {
+    flex: 1 1 16rem;
+  }
+}
+
+/* Escritorio: a partir de 64rem (1024px) */
+@media (min-width: 64rem) {
+  /* La cabecera pasa a una fila: logo | menú | herramientas */
+  .site-header {
+    flex-wrap: nowrap;
+    padding-inline: var(--space-4);
+  }
+
+  .nav-toggle {
+    display: none;
+  }
+
+  .site-nav {
+    display: block;
+    flex-basis: auto;
+    order: 2;
+    margin-inline: auto;
+  }
+
+  .header-tools {
+    order: 3;
+  }
+
+  .site-nav__list {
+    flex-direction: row;
+    padding-block: 0;
+  }
+
+  /* Rejilla de dos columnas para las secciones */
+  .site-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+      "inicio           inicio"
+      "amenazas         amenazas"
+      "vulnerabilidades vulnerabilidades"
+      "practicas        reportar";
+    gap: var(--space-4);
+    padding-inline: var(--space-4);
+  }
+
+  .hero {
+    flex-direction: row;
+    align-items: center;
+  }
+
+  .hero__text,
+  .hero__figure {
+    flex: 1;
+  }
+
+  .card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  #practicas,
+  #reportar {
+    align-self: start;
+  }
+
+  #reportar .form__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .data-table {
+    min-width: 0;
+  }
+}
+
+/* Usuarios que prefieren menos animaciones */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
