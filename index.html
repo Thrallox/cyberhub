@@ -148,6 +148,103 @@
       <div class="card-grid card-grid--kev" id="kev-lista"></div>
     </section>
 
+    <!-- Sección 4: tabla de datos -->
+    <section class="section" id="practicas" aria-labelledby="titulo-practicas">
+      <header class="section__header">
+        <h2 id="titulo-practicas">Buenas prácticas básicas</h2>
+        <p>Seis medidas sencillas que frenan la mayoría de los ataques del glosario.</p>
+      </header>
+      <div class="table-wrapper">
+        <table class="data-table">
+          <caption>Checklist de seguridad para el día a día</caption>
+          <thead>
+            <tr>
+              <th scope="col">Medida</th>
+              <th scope="col">Te protege de</th>
+              <th scope="col">Prioridad</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Activar la verificación en dos pasos (2FA)</th><td>Robo de cuentas y credential stuffing</td><td><span class="badge badge--high">Alta</span></td></tr>
+            <tr><th scope="row">Usar un gestor de contraseñas</th><td>Contraseñas débiles o reutilizadas</td><td><span class="badge badge--high">Alta</span></td></tr>
+            <tr><th scope="row">Instalar las actualizaciones pronto</th><td>Vulnerabilidades conocidas (como las del catálogo KEV)</td><td><span class="badge badge--high">Alta</span></td></tr>
+            <tr><th scope="row">Copias de seguridad 3-2-1</th><td>Ransomware y pérdida de datos</td><td><span class="badge badge--high">Alta</span></td></tr>
+            <tr><th scope="row">Revisar remitente y enlaces</th><td>Phishing, smishing y vishing</td><td><span class="badge badge--medium">Media</span></td></tr>
+            <tr><th scope="row">Evitar wifi públicas sin VPN</th><td>Ataques Man-in-the-Middle y redes falsas</td><td><span class="badge badge--medium">Media</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sección 5: formulario accesible con validación nativa -->
+    <section class="section" id="reportar" aria-labelledby="titulo-reportar">
+      <header class="section__header">
+        <h2 id="titulo-reportar">Reportar un incidente</h2>
+        <p>Describe lo ocurrido y te asignaremos un número de seguimiento. <strong>Formulario de demostración:</strong> los datos no se envían a ningún servidor.</p>
+      </header>
+
+      <form class="form" id="form-incidente" aria-describedby="form-ayuda">
+        <p class="form__help" id="form-ayuda">Los campos marcados con <span aria-hidden="true">*</span><span class="visually-hidden">asterisco</span> son obligatorios.</p>
+
+        <div class="form__grid">
+          <div class="field">
+            <label for="nombre">Nombre <span aria-hidden="true">*</span></label>
+            <input type="text" id="nombre" name="nombre" required minlength="2" maxlength="60" autocomplete="name" aria-describedby="nombre-error">
+            <p class="field__error" id="nombre-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="email">Correo electrónico <span aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" required autocomplete="email" placeholder="nombre@ejemplo.com" aria-describedby="email-error">
+            <p class="field__error" id="email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="tipo">Tipo de incidente <span aria-hidden="true">*</span></label>
+            <select id="tipo" name="tipo" required aria-describedby="tipo-error">
+              <option value="" disabled selected>Selecciona una opción</option>
+              <option value="phishing">Phishing o correo sospechoso</option>
+              <option value="malware">Malware o ransomware</option>
+              <option value="cuenta">Acceso no autorizado a una cuenta</option>
+              <option value="fuga">Fuga o robo de datos</option>
+              <option value="otro">Otro</option>
+            </select>
+            <p class="field__error" id="tipo-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field">
+            <label for="fecha">Fecha del incidente <span aria-hidden="true">*</span></label>
+            <input type="date" id="fecha" name="fecha" required aria-describedby="fecha-error">
+            <p class="field__error" id="fecha-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field field--full">
+            <label for="descripcion">Descripción <span aria-hidden="true">*</span></label>
+            <textarea id="descripcion" name="descripcion" rows="5" required minlength="20" maxlength="500" aria-describedby="descripcion-contador descripcion-error"></textarea>
+            <p class="field__hint" id="descripcion-contador">0 / 500 caracteres (mínimo 20)</p>
+            <p class="field__error" id="descripcion-error" aria-live="polite"></p>
+          </div>
+
+          <div class="field field--full field--check">
+            <input type="checkbox" id="consentimiento" name="consentimiento" required aria-describedby="consentimiento-error">
+            <label for="consentimiento">Confirmo que la información es correcta <span aria-hidden="true">*</span></label>
+            <p class="field__error" id="consentimiento-error" aria-live="polite"></p>
+          </div>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--primary" type="submit" id="btn-enviar" disabled>Enviar reporte</button>
+          <button class="btn btn--ghost" type="reset">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="alert alert--success" id="form-ok" role="status" aria-live="polite" hidden></div>
+
+      <div class="reports" id="reportes" hidden>
+        <h3>Tus reportes en esta sesión</h3>
+        <ul class="reports__list" id="lista-reportes"></ul>
+      </div>
+    </section>
   </main>
 
   <!-- ===================== PIE DE PÁGINA ===================== -->
