@@ -2,13 +2,13 @@
 
 Aplicación web interactiva de ciberseguridad: glosario de amenazas con buscador, vulnerabilidades explotadas en tiempo real (catálogo CISA KEV) y formulario para reportar incidentes.
 
-Proyecto End Term del módulo **M04 · Lenguajes de marcas y sistemas de gestión de información** (ASIR, La Salle FP Online), desarrollado con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni frameworks.
+Proyecto End Term del módulo **M04 · Lenguajes de marcas y sistemas de gestión de información**, desarrollado con **HTML5, CSS3 y JavaScript Vanilla**, sin librerías ni frameworks.
 
 ## 1. Planificación
 
 | Requisito | Respuesta |
-|---|---|
-| **Temática** | Ciberseguridad divulgativa: glosario de amenazas, vulnerabilidades explotadas en tiempo real y reporte de incidentes. |
+|
+| **Temática** | Ciberseguridad al día: guía práctica de amenazas, alertas de vulnerabilidades en tiempo real y cómo reportar incidentes. |
 | **Objetivo** | Que el usuario pueda **buscar y filtrar** amenazas y ver cómo protegerse, **consultar en tiempo real** las últimas vulnerabilidades explotadas, **reportar un incidente** con un formulario validado y **adaptar la vista** (modo oscuro y tamaño de texto). |
 | **Target** | Usuarios no técnicos y pequeñas empresas (estudiantes, teletrabajadores, familias, personal de oficina) que quieren protegerse, y técnicos IT que revisan qué vulnerabilidades hay que parchear primero. |
 | **Alcance** | Nacional: contenido en castellano pensado para España. Los datos de la API son globales. |

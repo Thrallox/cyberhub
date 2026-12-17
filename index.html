@@ -1,11 +1,160 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
+
   <meta charset="UTF-8">
-  <title>CyberHub</title>
+  <!--Se utiliza el ancho real del movil (Mobile First) & descripcion del site-->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CyberHub: glosario de amenazas, vulnerabilidades explotadas en tiempo real y reporte de incidentes.">
+
+  <!--Titulo informativo-->
+  <title>CyberHub | Amenazas, vulnerabilidades e incidentes</title>
+  <!--Logo favicon y ruta relativa-->
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <!--Fonts: Heading y Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=JetBrains+Mono:wght@500;700&display=swap">
+
+  <!--Hoja de estilos externa CSS-->
+  <link rel="stylesheet" href="css/styles.css">
+  <!--Permitir que el script se baje en paralelo pero solo ejecute al terminar de cargar el HTML-->
+  <script src="js/main.js" defer></script>
 </head>
 <body>
-  <h1>CyberHub</h1>
-  <p>Proyecto en construcción.</p>
+  <!--Enlace para saltar al contenido (teclado / lectores de pantalla)-->
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- CABECERA -->
+  <header class="site-header">
+
+    <!--Marca: Logo + Nombre-->
+    <a class="brand" href="#inicio">
+      <img class="brand__logo" src="assets/logo.svg" alt="Logotipo de CyberHub: escudo con una cerradura" width="40" height="40">
+      <span class="brand__name">CyberHub</span>
+    </a>
+
+    <!--Herramientas-->
+    <div class="header-tools">
+      <div class="font-controls" role="group" aria-label="Tamaño del texto">
+        <button class="icon-btn" type="button" id="font-down" aria-label="Reducir el tamaño del texto">A-</button>
+        <button class="icon-btn" type="button" id="font-up" aria-label="Aumentar el tamaño del texto">A+</button>
+      </div>
+
+      <!--Modo oscuro / claro: CSS muestra el sol o la luna según el tema-->
+      <button class="icon-btn" type="button" id="theme-toggle" aria-label="Activar el modo claro">
+        <svg class="icon icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/></svg>
+        <svg class="icon icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 1.5v3M12 19.5v3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M1.5 12h3M19.5 12h3M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"/></svg>
+      </button>
+
+      <!--Botón de colapso del menú (solo visible en móvil)-->
+      <button class="icon-btn nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="menu-principal" aria-label="Abrir el menú">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+
+    <!--Menu Principal-->
+    <nav class="site-nav" id="menu-principal" aria-label="Navegación principal">
+      <ul class="site-nav__list">
+        <li><a class="nav-link is-active" href="#inicio" aria-current="location">Inicio</a></li>
+        <li><a class="nav-link" href="#amenazas">Amenazas</a></li>
+        <li><a class="nav-link" href="#vulnerabilidades">Vulnerabilidades</a></li>
+        <li><a class="nav-link" href="#practicas">Buenas prácticas</a></li>
+        <li><a class="nav-link" href="#reportar">Reportar</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="site-main" id="contenido">
+
+    <!-- Sección 1: portada -->
+    <section class="section hero" id="inicio" aria-labelledby="titulo-inicio">
+      <div class="hero__text">
+        <p class="eyebrow">ciberseguridad para todos</p>
+        <h1 id="titulo-inicio">Entiende las amenazas antes de que te encuentren</h1>
+        <p class="lead">CyberHub reúne en un solo sitio un glosario de amenazas con consejos prácticos, las vulnerabilidades que se están explotando ahora mismo según la agencia de ciberseguridad de EE. UU. (CISA) y un formulario para reportar incidentes.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#amenazas">Explorar amenazas</a>
+          <a class="btn btn--ghost" href="#reportar">Reportar un incidente</a>
+        </div>
+        <ul class="stats" aria-label="Datos destacados">
+          <li class="stats__item"><span class="stats__number" id="stat-amenazas">12</span><span class="stats__label">amenazas explicadas</span></li>
+          <li class="stats__item"><span class="stats__number" id="stat-kev">—</span><span class="stats__label">vulnerabilidades explotadas (CISA)</span></li>
+          <li class="stats__item"><span class="stats__number">5</span><span class="stats__label">tipos de incidente</span></li>
+        </ul>
+      </div>
+      <figure class="hero__figure">
+        <img src="assets/hero.svg" alt="Ilustración de un escudo que protege un ordenador portátil frente a un correo de phishing y un virus" width="480" height="380">
+      </figure>
+    </section>
+
+    <!-- Sección 2: glosario con buscador y filtros (JS) -->
+    <section class="section" id="amenazas" aria-labelledby="titulo-amenazas">
+      <header class="section__header">
+        <h2 id="titulo-amenazas">Glosario de amenazas</h2>
+        <p>Busca una amenaza por su nombre o descripción, o filtra por categoría. Despliega cada tarjeta para ver cómo protegerte.</p>
+      </header>
+
+      <div class="toolbar">
+        <div class="field field--search">
+          <label for="buscador">Buscar amenaza</label>
+          <input type="search" id="buscador" name="buscador" placeholder="Ej.: phishing, contraseña, wifi…" autocomplete="off">
+        </div>
+        <div class="chips" role="group" aria-label="Filtrar por categoría" id="filtros">
+          <button class="chip is-selected" type="button" data-categoria="todas" aria-pressed="true">Todas</button>
+          <button class="chip" type="button" data-categoria="Ingeniería social" aria-pressed="false">Ingeniería social</button>
+          <button class="chip" type="button" data-categoria="Malware" aria-pressed="false">Malware</button>
+          <button class="chip" type="button" data-categoria="Contraseñas" aria-pressed="false">Contraseñas</button>
+          <button class="chip" type="button" data-categoria="Red" aria-pressed="false">Red</button>
+          <button class="chip" type="button" data-categoria="Web" aria-pressed="false">Web</button>
+        </div>
+      </div>
+
+      <div class="results-bar">
+        <p class="results-count" id="contador" role="status" aria-live="polite">Mostrando 12 de 12 amenazas</p>
+        <button class="btn btn--text" type="button" id="toggle-todas" aria-pressed="false">Expandir todas</button>
+      </div>
+
+      <div class="card-grid" id="lista-amenazas">
+        <!-- Las tarjetas se generan desde js/main.js con los datos de js/data.js -->
+      </div>
+      <p class="empty-state" id="sin-resultados" hidden>No hay amenazas que coincidan con tu búsqueda. <button class="btn btn--text" type="button" id="limpiar-busqueda">Limpiar filtros</button></p>
+    </section>
+
+    <!-- Sección 3: API externa CISA KEV (JS asíncrono) -->
+    <section class="section" id="vulnerabilidades" aria-labelledby="titulo-kev">
+      <header class="section__header">
+        <h2 id="titulo-kev">Vulnerabilidades explotadas ahora mismo</h2>
+        <p>Datos en tiempo real del catálogo <abbr title="Known Exploited Vulnerabilities">KEV</abbr> de CISA: fallos de seguridad que ya se están usando en ataques reales. Si usas alguno de estos productos, actualízalo cuanto antes.</p>
+      </header>
+
+      <div class="toolbar toolbar--compact">
+        <div class="field field--inline">
+          <label for="kev-cantidad">Mostrar</label>
+          <select id="kev-cantidad" name="kev-cantidad">
+            <option value="6" selected>6 más recientes</option>
+            <option value="12">12 más recientes</option>
+            <option value="24">24 más recientes</option>
+          </select>
+        </div>
+        <button class="btn btn--ghost" type="button" id="kev-actualizar">Actualizar datos</button>
+      </div>
+
+      <!-- Zona de estado: carga y errores -->
+      <div class="status" id="kev-estado" role="status" aria-live="polite"></div>
+
+      <p class="kev-meta" id="kev-meta"></p>
+      <div class="card-grid card-grid--kev" id="kev-lista"></div>
+    </section>
+
+  </main>
+
+  <!-- ===================== PIE DE PÁGINA ===================== -->
+  <footer class="site-footer">
+    <p>© <span id="anio">2026</span> CyberHub · Proyecto académico M04 Lenguajes de marcas · ASIR, La Salle FP Online</p>
+    <p>Datos de vulnerabilidades: <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog" target="_blank" rel="noopener">CISA Known Exploited Vulnerabilities Catalog</a></p>
+    <a class="btn btn--text" href="#inicio">Volver arriba ↑</a>
+  </footer>
 </body>
 </html>
