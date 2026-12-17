@@ -1,1 +1,500 @@
-/* CyberHub - hoja de estilos principal */
+/* ==========================================================================
+   CyberHub · Hoja de estilos principal
+   Enfoque Mobile-First: los estilos base son para móvil y las media queries
+   (min-width) añaden cambios para tablet y escritorio.
+
+   Índice
+   1. Variables (:root) y tema oscuro
+   2. Reset
+   3. Estilos generales y tipografía
+   4. Layout global (CSS Grid)
+   5. Cabecera y navegación
+   6. Secciones del contenido principal
+   7. Componentes (botones, chips, tarjetas, tabla, formulario, estados)
+   8. Pie de página
+   9. Utilidades
+   (Componentes y media queries: siguiente commit)
+   ========================================================================== */
+
+/* 1. VARIABLES ============================================================ */
+/* Diseño "Terminal": oscuro por defecto (dark-first) y tema claro opcional */
+:root {
+  color-scheme: dark; /* controles nativos (fecha, select) en oscuro */
+
+  /* Paleta: verdes y cian de Material Design + neutros oscuros tipo consola */
+  --color-primary: #00e676;       /* Material Green A400 */
+  --color-primary-dark: #00c853;  /* Material Green A700 (hover) */
+  --color-primary-light: #12352a; /* verde muy apagado para fondos */
+  --color-accent: #4dd0e1;        /* Material Cyan 300 */
+  --color-accent-dark: #4dd0e1;   /* acento usado como texto */
+  --color-text: #e6edf3;
+  --color-text-secondary: #9da7b3;
+  --color-divider: #30363d;
+  --color-bg: #0d1117;
+  --color-surface: #161b22;
+  --color-danger: #ff7b72;
+  --color-danger-bg: #3b1f24;
+  --color-success: #56d364;
+  --color-success-bg: #12261e;
+  --color-warning: #e3b341;
+  --color-warning-bg: #2e2410;
+  --color-on-primary: #0d1117;    /* texto sobre el verde */
+
+  /* Tipografías: monoespaciada para títulos, sans para lectura */
+  --font-heading: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --fs-h1: 1.75rem;    /* 28px (36px en escritorio) */
+  --fs-h2: 1.375rem;   /* 22px */
+  --fs-h3: 1.125rem;   /* 18px */
+  --fs-body: 1rem;     /* 16px */
+  --fs-small: 0.875rem;
+  --line-height: 1.6;
+
+  /* Espaciados (escala de 8px) */
+  --space-1: 0.5rem;   /* 8px: mínimo entre elementos vecinos */
+  --space-2: 1rem;     /* 16px: mínimo con los bordes de la pantalla */
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+
+  /* Formas, sombras y movimiento */
+  --radius: 0.5rem;
+  --radius-pill: 62.5rem;
+  --shadow-1: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.4);
+  --shadow-2: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+  --transition: 200ms ease;
+
+  /* Accesibilidad */
+  --tap-size: 3rem;    /* 48px: tamaño táctil mínimo */
+  --focus-ring: 0 0 0 0.1875rem rgb(0 230 118 / 0.45);
+  --font-scale: 1;     /* lo modifica JS con los botones A− / A+ */
+  --container: 72rem;
+}
+
+/* Tema claro: solo se redefinen las variables, el resto del CSS no cambia */
+[data-theme="light"] {
+  color-scheme: light;
+  --color-primary: #1a7f37;
+  --color-primary-dark: #116329;
+  --color-primary-light: #dafbe1;
+  --color-accent: #0e7490;
+  --color-accent-dark: #0e7490;
+  --color-text: #1f2328;
+  --color-text-secondary: #59636e;
+  --color-divider: #d0d7de;
+  --color-bg: #f6f8fa;
+  --color-surface: #ffffff;
+  --color-danger: #cf222e;
+  --color-danger-bg: #ffebe9;
+  --color-success: #1a7f37;
+  --color-success-bg: #dafbe1;
+  --color-warning: #9a6700;
+  --color-warning-bg: #fff8c5;
+  --color-on-primary: #ffffff;
+  --shadow-1: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.12);
+  --shadow-2: 0 0.5rem 1.5rem rgb(31 35 40 / 0.15);
+  --focus-ring: 0 0 0 0.1875rem rgb(26 127 55 / 0.4);
+}
+
+/* 2. RESET ================================================================ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: calc(100% * var(--font-scale));
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem; /* para que la cabecera fija no tape los títulos */
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+input,
+select,
+textarea,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+ul {
+  list-style: none;
+}
+
+/* 3. ESTILOS GENERALES Y TIPOGRAFÍA ======================================= */
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: var(--line-height);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  color: var(--color-text);
+}
+
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+
+p + p {
+  margin-top: var(--space-1);
+}
+
+a {
+  color: var(--color-primary);
+  text-underline-offset: 0.2em;
+  transition: color var(--transition);
+}
+
+a:hover {
+  color: var(--color-accent-dark);
+}
+
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: 0.25rem;
+}
+
+abbr[title] {
+  text-decoration: underline dotted;
+  cursor: help;
+}
+
+/* 4. LAYOUT GLOBAL (CSS GRID) ============================================= */
+/* Rejilla bidimensional de la página: cabecera / contenido / pie */
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  grid-template-areas:
+    "header"
+    "main"
+    "footer";
+  min-height: 100vh;
+}
+
+.site-header { grid-area: header; }
+.site-main   { grid-area: main; }
+.site-footer { grid-area: footer; }
+
+/* Rejilla interna de las secciones (en móvil, una sola columna) */
+.site-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas:
+    "inicio"
+    "amenazas"
+    "vulnerabilidades"
+    "practicas"
+    "reportar";
+  gap: var(--space-3);
+  width: 100%;
+  max-width: var(--container);
+  margin-inline: auto;
+  padding: var(--space-3) var(--space-2) var(--space-5);
+}
+
+#inicio           { grid-area: inicio; }
+#amenazas         { grid-area: amenazas; }
+#vulnerabilidades { grid-area: vulnerabilidades; }
+#practicas        { grid-area: practicas; }
+#reportar         { grid-area: reportar; }
+
+/* 5. CABECERA Y NAVEGACIÓN ================================================ */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-surface);
+  border-bottom: 0.0625rem solid var(--color-divider);
+  box-shadow: var(--shadow-1);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--tap-size);
+  text-decoration: none;
+  color: var(--color-text);
+}
+
+.brand__logo {
+  width: 2.5rem;
+  height: 2.5rem;
+}
+
+.brand__name {
+  font-family: var(--font-heading);
+  font-size: 1.125rem;
+  font-weight: 700;
+}
+
+/* Cursor de terminal parpadeante tras el nombre */
+.brand__name::after {
+  content: "_";
+  color: var(--color-primary);
+  animation: parpadeo 1s steps(1) infinite;
+}
+
+@keyframes parpadeo {
+  50% { opacity: 0; }
+}
+
+.header-tools {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+}
+
+.font-controls {
+  display: flex;
+  gap: var(--space-1);
+}
+
+/* Menú: en móvil está colapsado y se despliega con el botón hamburguesa */
+.site-nav {
+  flex-basis: 100%;
+  display: none;
+}
+
+.site-nav.is-open {
+  display: block;
+  animation: desplegar var(--transition);
+}
+
+.site-nav__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-block: var(--space-1);
+}
+
+.nav-link {
+  display: flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  padding-inline: var(--space-2);
+  border-radius: var(--radius);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: background-color var(--transition), color var(--transition);
+}
+
+.nav-link:hover {
+  background-color: var(--color-primary-light);
+  color: var(--color-text);
+}
+
+/* Indicador de ubicación: sección activa */
+.nav-link.is-active {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+@keyframes desplegar {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 6. SECCIONES ============================================================ */
+.section {
+  padding: var(--space-3) var(--space-2);
+  background-color: var(--color-surface);
+  border: 0.0625rem solid var(--color-divider);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-1);
+}
+
+.section__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  margin-bottom: var(--space-3);
+  max-width: 48rem;
+}
+
+.section__header p {
+  color: var(--color-text-secondary);
+}
+
+/* Portada */
+.hero {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.hero__text {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.eyebrow::before {
+  content: "$ ";
+  color: var(--color-primary);
+}
+
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-accent-dark);
+}
+
+.lead {
+  font-size: 1.0625rem;
+  color: var(--color-text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.hero__figure img {
+  width: 100%;
+  max-width: 30rem;
+  margin-inline: auto;
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.stats__item {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 8rem;
+  padding: var(--space-1) var(--space-2);
+  border-left: 0.25rem solid var(--color-accent);
+  background-color: var(--color-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+}
+
+.stats__number {
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.stats__label {
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+}
+
+/* Barras de herramientas (buscador y filtros) */
+.toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.toolbar--compact {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1);
+  margin-bottom: var(--space-2);
+}
+
+.results-count,
+.kev-meta {
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+}
+
+.kev-meta {
+  margin-bottom: var(--space-2);
+}
+
+.empty-state {
+  padding: var(--space-3);
+  text-align: center;
+  color: var(--color-text-secondary);
+  border: 0.125rem dashed var(--color-divider);
+  border-radius: var(--radius);
+}
+
+/* 8. PIE DE PÁGINA ======================================================== */
+.site-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-4) var(--space-2);
+  text-align: center;
+  font-size: var(--fs-small);
+  color: var(--color-text-secondary);
+  background-color: var(--color-surface);
+  border-top: 0.0625rem solid var(--color-divider);
+}
+
+/* 9. UTILIDADES =========================================================== */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.skip-link {
+  position: absolute;
+  top: -10rem;
+  left: var(--space-2);
+  z-index: 20;
+  padding: var(--space-1) var(--space-2);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border-radius: var(--radius);
+}
+
+.skip-link:focus {
+  top: var(--space-1);
+}
+
+[hidden] {
+  display: none !important;
+}
