@@ -125,6 +125,7 @@ function crear(etiqueta, clase, texto) {
 
 function crearTarjeta(amenaza) {
   const tarjeta = crear("article", "card");
+  tarjeta.dataset.ruta = `~/amenazas/${amenaza.id}`; // título de la "ventana" (CSS)
 
   const etiquetas = crear("div", "card__tags");
   etiquetas.append(

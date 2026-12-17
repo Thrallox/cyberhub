@@ -40,9 +40,9 @@
   --color-warning-bg: #2e2410;
   --color-on-primary: #0d1117;    /* texto sobre el verde */
 
-  /* Tipografías: monoespaciada para títulos, sans para lectura */
+  /* Tipografías: monoespaciada para títulos e interfaz, IBM Plex Sans para leer */
   --font-heading: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
-  --font-body: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
   --fs-h1: 1.75rem;    /* 28px (36px en escritorio) */
   --fs-h2: 1.375rem;   /* 22px */
@@ -58,11 +58,9 @@
   --space-4: 2rem;
   --space-5: 3rem;
 
-  /* Formas, sombras y movimiento */
-  --radius: 0.5rem;
-  --radius-pill: 62.5rem;
-  --shadow-1: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.4);
-  --shadow-2: 0 0.5rem 1.5rem rgb(0 0 0 / 0.5);
+  /* Bordes y movimiento: estética de terminal, plana y con esquinas rectas */
+  --border: 0.0625rem solid var(--color-divider); /* líneas finas, sin sombras ni esquinas redondeadas */
+  --color-bar: #21262d; /* barra de título de las "ventanas" */
   --transition: 200ms ease;
 
   /* Accesibilidad */
@@ -92,8 +90,7 @@
   --color-warning: #9a6700;
   --color-warning-bg: #fff8c5;
   --color-on-primary: #ffffff;
-  --shadow-1: 0 0.0625rem 0.1875rem rgb(0 0 0 / 0.12);
-  --shadow-2: 0 0.5rem 1.5rem rgb(31 35 40 / 0.15);
+  --color-bar: #eaeef2;
   --focus-ring: 0 0 0 0.1875rem rgb(26 127 55 / 0.4);
 }
 
@@ -170,7 +167,6 @@ a:hover {
 :focus-visible {
   outline: none;
   box-shadow: var(--focus-ring);
-  border-radius: 0.25rem;
 }
 
 abbr[title] {
@@ -230,7 +226,6 @@ body {
   padding: var(--space-1) var(--space-2);
   background-color: var(--color-surface);
   border-bottom: 0.0625rem solid var(--color-divider);
-  box-shadow: var(--shadow-1);
 }
 
 .brand {
@@ -299,7 +294,6 @@ body {
   align-items: center;
   min-height: var(--tap-size);
   padding-inline: var(--space-2);
-  border-radius: var(--radius);
   font-weight: 600;
   text-decoration: none;
   color: var(--color-text);
@@ -327,8 +321,6 @@ body {
   padding: var(--space-3) var(--space-2);
   background-color: var(--color-surface);
   border: 0.0625rem solid var(--color-divider);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-1);
 }
 
 .section__header {
@@ -341,6 +333,17 @@ body {
 
 .section__header p {
   color: var(--color-text-secondary);
+}
+
+/* Secciones numeradas con un contador CSS: "01 / Glosario de amenazas" */
+.site-main {
+  counter-reset: seccion;
+}
+
+.section__header h2::before {
+  counter-increment: seccion;
+  content: counter(seccion, decimal-leading-zero) " / ";
+  color: var(--color-primary);
 }
 
 /* Portada */
@@ -356,18 +359,16 @@ body {
   gap: var(--space-2);
 }
 
+/* Línea de "prompt" de terminal sobre el título */
 .eyebrow::before {
-  content: "$ ";
+  content: "visitante@cyberhub:~$ ";
   color: var(--color-primary);
 }
 
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--fs-small);
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-accent-dark);
+  color: var(--color-text-secondary);
 }
 
 .lead {
@@ -400,7 +401,6 @@ body {
   padding: var(--space-1) var(--space-2);
   border-left: 0.25rem solid var(--color-accent);
   background-color: var(--color-bg);
-  border-radius: 0 var(--radius) var(--radius) 0;
 }
 
 .stats__number {
@@ -453,7 +453,6 @@ body {
   text-align: center;
   color: var(--color-text-secondary);
   border: 0.125rem dashed var(--color-divider);
-  border-radius: var(--radius);
 }
 
 /* 7. COMPONENTES ========================================================== */
@@ -467,18 +466,26 @@ body {
   justify-content: center;
   gap: var(--space-1);
   min-height: var(--tap-size);
-  border: 0.125rem solid transparent;
+  border: 0.0625rem solid transparent;
   cursor: pointer;
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
   text-decoration: none;
-  transition: background-color var(--transition), color var(--transition),
-    border-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
+/* Botones escritos como comandos: [ explorar amenazas ] */
 .btn {
-  padding: 0 var(--space-3);
-  border-radius: var(--radius-pill);
+  padding: 0 var(--space-2);
+  text-transform: lowercase;
 }
+
+.btn--primary::before,
+.btn--ghost::before { content: "["; }
+
+.btn--primary::after,
+.btn--ghost::after { content: "]"; }
 
 .btn--primary {
   background-color: var(--color-primary);
@@ -486,10 +493,9 @@ body {
 }
 
 .btn--primary:hover {
-  background-color: var(--color-primary-dark);
-  color: var(--color-on-primary);
-  transform: translateY(-0.125rem);
-  box-shadow: var(--shadow-2);
+  background-color: transparent;
+  border-color: var(--color-primary);
+  color: var(--color-primary);
 }
 
 .btn--ghost {
@@ -499,8 +505,8 @@ body {
 }
 
 .btn--ghost:hover {
-  background-color: var(--color-primary-light);
-  color: var(--color-text);
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .btn--text {
@@ -508,18 +514,22 @@ body {
   padding: 0 var(--space-1);
   background: none;
   color: var(--color-primary);
-  border-radius: var(--radius);
+}
+
+.btn--text::before {
+  content: "> ";
 }
 
 .btn--text:hover {
   background-color: var(--color-primary-light);
-  color: var(--color-text);
+  color: var(--color-primary);
 }
 
 .btn:active,
 .icon-btn:active,
 .chip:active {
-  transform: scale(0.97);
+  background-color: var(--color-primary-dark);
+  color: var(--color-on-primary);
 }
 
 /* Acción no permitida: botón deshabilitado claramente distinto */
@@ -529,8 +539,6 @@ body {
   border-color: var(--color-divider);
   color: var(--color-text-secondary);
   cursor: not-allowed;
-  transform: none;
-  box-shadow: none;
 }
 
 .icon-btn {
@@ -538,7 +546,6 @@ body {
   padding: 0 var(--space-1);
   background-color: var(--color-bg);
   border-color: var(--color-divider);
-  border-radius: var(--radius);
   color: var(--color-text);
 }
 
@@ -559,8 +566,8 @@ body {
   fill: none;
   stroke: currentColor;
   stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
 }
 
 /* Icono según el tema: en oscuro se ofrece el sol (pasar a claro) y al revés */
@@ -575,12 +582,23 @@ body {
   gap: var(--space-1);
 }
 
+/* Filtros escritos como opciones de línea de comandos: --malware */
 .chip {
+  gap: 0;
   padding: 0 var(--space-2);
   border-color: var(--color-divider);
-  border-radius: var(--radius-pill);
   background-color: var(--color-surface);
   color: var(--color-text);
+  text-transform: lowercase;
+}
+
+.chip::before {
+  content: "--";
+  color: var(--color-text-secondary);
+}
+
+.chip.is-selected::before {
+  color: inherit;
 }
 
 .chip:hover {
@@ -594,20 +612,22 @@ body {
   color: var(--color-on-primary);
 }
 
-/* --- Badges --- */
+/* --- Etiquetas: texto plano entre corchetes, como la salida de un programa --- */
 .badge {
   display: inline-flex;
   align-items: center;
-  padding: 0.125rem var(--space-1);
-  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
   font-size: 0.8125rem;
-  font-weight: 600;
+  text-transform: uppercase;
   white-space: nowrap;
 }
 
-.badge--high   { background-color: var(--color-danger-bg);  color: var(--color-danger); }
-.badge--medium { background-color: var(--color-warning-bg); color: var(--color-warning); }
-.badge--cat    { background-color: var(--color-primary-light); color: var(--color-primary); }
+.badge::before { content: "["; }
+.badge::after  { content: "]"; }
+
+.badge--high   { color: var(--color-danger); }
+.badge--medium { color: var(--color-warning); }
+.badge--cat    { color: var(--color-accent-dark); }
 
 /* --- Tarjetas --- */
 .card-grid {
@@ -616,21 +636,37 @@ body {
   gap: var(--space-2);
 }
 
+/* Cada tarjeta es una "ventana" de terminal: la barra de título muestra
+   la ruta que JS guarda en el atributo data-ruta (p. ej. ~/amenazas/phishing) */
 .card {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-2);
+  padding: 0 var(--space-2) var(--space-2);
   background-color: var(--color-surface);
-  border: 0.0625rem solid var(--color-divider);
-  border-radius: var(--radius);
-  transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+  border: var(--border);
+  transition: border-color var(--transition);
+}
+
+.card::before {
+  content: attr(data-ruta);
+  margin: 0 calc(var(--space-2) * -1) var(--space-1);
+  padding: 0.25rem var(--space-2);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--color-text-secondary);
+  background-color: var(--color-bar);
+  border-bottom: var(--border);
+  transition: background-color var(--transition), color var(--transition);
 }
 
 .card:hover {
-  transform: translateY(-0.1875rem);
-  box-shadow: var(--shadow-2);
   border-color: var(--color-primary);
+}
+
+.card:hover::before {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
 }
 
 .card__tags {
@@ -660,15 +696,18 @@ body {
 .card__body {
   padding: var(--space-1) var(--space-2);
   background-color: var(--color-bg);
-  border-radius: var(--radius);
 }
 
 .card__body ul {
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  list-style: disc;
-  padding-left: var(--space-2);
+}
+
+.card__body li::before {
+  content: "+ ";
+  font-family: var(--font-mono);
+  color: var(--color-primary);
 }
 
 /* Tarjetas de vulnerabilidades (API) */
@@ -702,7 +741,6 @@ body {
 .table-wrapper {
   overflow-x: auto;
   border: 0.0625rem solid var(--color-divider);
-  border-radius: var(--radius);
 }
 
 .data-table {
@@ -723,12 +761,16 @@ body {
   padding: var(--space-1) var(--space-2);
   text-align: left;
   vertical-align: middle;
-  border-top: 0.0625rem solid var(--color-divider);
+  border-top: 0.0625rem dashed var(--color-divider);
 }
 
 .data-table thead th {
-  background-color: var(--color-primary);
-  color: var(--color-on-primary);
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
+  text-transform: uppercase;
+  color: var(--color-primary);
+  border-bottom: 0.0625rem solid var(--color-primary);
 }
 
 .data-table tbody th {
@@ -768,7 +810,9 @@ body {
 }
 
 .field label {
-  font-weight: 600;
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
+  font-weight: 500;
 }
 
 .field input,
@@ -779,7 +823,6 @@ body {
   padding: var(--space-1) var(--space-2);
   background-color: var(--color-surface);
   border: 0.125rem solid var(--color-divider);
-  border-radius: var(--radius);
   transition: border-color var(--transition), box-shadow var(--transition);
 }
 
@@ -872,13 +915,14 @@ body {
 
 .status,
 .alert {
+  font-family: var(--font-mono);
+  font-size: var(--fs-small);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-2);
   padding: var(--space-2);
   margin-bottom: var(--space-2);
-  border-radius: var(--radius);
 }
 
 .status--loading {
@@ -946,7 +990,6 @@ body {
   gap: var(--space-1) var(--space-2);
   padding: var(--space-1) var(--space-2);
   border: 0.0625rem solid var(--color-divider);
-  border-radius: var(--radius);
 }
 
 .reports__item strong {
@@ -986,7 +1029,6 @@ body {
   padding: var(--space-1) var(--space-2);
   background-color: var(--color-primary);
   color: var(--color-on-primary);
-  border-radius: var(--radius);
 }
 
 .skip-link:focus {
